@@ -1,5 +1,7 @@
 # Automatic Codex setup
 
+On Codex, setup uses a shared local connection owned by the Adobe connector. Open the Adobe app before using the tools. When upgrading from an older install, restart Codex once to close its old tool sessions. If setup cannot register the new connection, update Codex and rerun setup.
+
 When the user asks to install this MCP, complete setup without asking them to install Git, GitHub CLI, Node, npm or Codex CLI manually.
 
 1. Download the public source ZIP from `https://github.com/ZURAVFX/zura-after-effects-mcp/archive/refs/heads/main.zip` into a normal local directory and extract it. An existing source checkout is also suitable. No GitHub login is required.

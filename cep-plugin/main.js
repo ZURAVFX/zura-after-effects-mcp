@@ -16,6 +16,7 @@
     childProcess: childProcess,
     Buffer: Buffer,
   });
+  var localMcp = createZuraLocalMcp("com.zuravfx.aftereffects.bridge.headless", "AFTER_EFFECTS_MCP_TEMP_DIR", nodeRequire, bridgeDirectorySecurity);
   var pollTimer = null;
   var heartbeatTimer = null;
   var running = false;
@@ -128,6 +129,7 @@
     }
     running = true;
     heartbeat();
+    localMcp.start(tempDir);
     if (pollTimer) clearInterval(pollTimer);
     if (heartbeatTimer) clearInterval(heartbeatTimer);
     pollTimer = setInterval(processCommands, 200);
@@ -138,6 +140,7 @@
 
   function stop() {
     running = false;
+    localMcp.stop();
     // Leave the last heartbeat alone: a headless instance may still be running,
     // and its heartbeat must not be overwritten with "waiting" by this panel.
     if (pollTimer) clearInterval(pollTimer);
