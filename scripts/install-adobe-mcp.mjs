@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { access, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
-import { isAbsolute, join } from 'node:path';
+import { isAbsolute, join, normalize } from 'node:path';
 import { createInterface } from 'node:readline';
 
 function shellQuote(value) {
@@ -132,7 +132,7 @@ export async function installAdobeMcp({
         }
       }
     }
-    await writePrivateJson(settingsPath, { node: process.execPath, entrypoint, port, token, env });
+    await writePrivateJson(settingsPath, { node: process.execPath, entrypoint: normalize(entrypoint), port, token, env });
     await send('config/batchWrite', { expectedVersion: user?.version, edits });
     const saved = (await send('config/read', {})).config.mcp_servers?.[name];
     if (saved?.url !== url || saved?.http_headers_helper !== helper || saved.command) {
