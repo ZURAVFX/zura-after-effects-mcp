@@ -105,8 +105,8 @@ export async function installAdobeMcp({
 }) {
   if (!isAbsolute(entrypoint) || !isAbsolute(codexHome)) throw new Error('Zura setup requires absolute runtime and Codex paths.');
   await access(entrypoint);
-  const configDir = ensurePrivateDirectory(directory);
-  const settingsPath = join(configDir, 'local-mcp.json');
+  ensurePrivateDirectory(directory);
+  const settingsPath = join(directory, 'local-mcp.json');
   const settings = await readSettings(settingsPath);
   const token = /^[a-f0-9]{64}$/.test(settings.token ?? '') ? settings.token : randomBytes(32).toString('hex');
   const url = 'http://127.0.0.1:' + port + '/mcp';
